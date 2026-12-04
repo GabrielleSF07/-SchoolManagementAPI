@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Escola.API/Escola.API.csproj" />
+  <Project Path="Escola.Aplicattion/Escola.Aplicattion.csproj" />
+  <Project Path="Escola.Domain/Escola.Domain.csproj" />
+  <Project Path="Escola.Infra.Ioc/Escola.Infra.Ioc.csproj" />
+  <Project Path="Escola.Infra/Escola.Infra.Data.csproj" />
+</Solution>
