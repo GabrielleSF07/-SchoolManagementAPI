@@ -1,33 +1,52 @@
 using Escola.Domain.Entities;
 using Escola.Domain.Interfaces;
+using Escola.Infra.Data.Context;
+using Microsoft.EntityFrameworkCore;
 
-namespace Escola.Infra.Ioc.Repositories
+namespace Escola.Infra.Data.Repositories
 {
     public class MatriculaRepository : IMatriculaRepository
     {
-        public Task<Matricula> AddAsync(Matricula matricula)
+        private readonly ApplicationDbContext _context;
+        public MatriculaRepository(ApplicationDbContext context)
         {
-            throw new NotImplementedException();
+            _context = context;
+        }
+        public async Task<Matricula> AddAsync(Matricula matricula)
+        {
+            _context.Matricula.Add(matricula);
+            await _context.SaveChangesAsync();
+            return matricula;
         }
 
-        public Task<Matricula> DeleteAsync(int id)
+        public async Task<Matricula> DeleteAsync(int id)
         {
-            throw new NotImplementedException();
+            var matricula = await _context.Matricula.FindAsync(id);
+            if (matricula == null)
+            {
+                return null;
+            }
+
+            _context.Matricula.Remove(matricula);
+            await _context.SaveChangesAsync();
+            return matricula;
         }
 
-        public Task<List<Matricula>> GetAllAsync()
+        public async Task<List<Matricula>> GetAllAsync()
         {
-            throw new NotImplementedException();
+            return await _context.Matricula.ToListAsync();
         }
 
-        public Task<Matricula> GetByIdAsync(int id)
+        public async Task<Matricula> GetByIdAsync(int id)
         {
-            throw new NotImplementedException();
+            return await _context.Matricula.FindAsync(id);
         }
 
-        public Task<Matricula> UpdateAsync(Matricula matricula)
+        public async Task<Matricula> UpdateAsync(Matricula matricula)
         {
-            throw new NotImplementedException();
+            _context.Matricula.Update(matricula);
+            await _context.SaveChangesAsync();
+            return matricula;
         }
     }
 }

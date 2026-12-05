@@ -1,33 +1,52 @@
 using Escola.Domain.Entities;
 using Escola.Domain.Interfaces;
+using Escola.Infra.Data.Context;
+using Microsoft.EntityFrameworkCore;
 
-namespace Escola.Infra.Ioc.Repositories
+namespace Escola.Infra.Data.Repositories
 {
     public class UsuarioRepository : IUsuarioRepository
     {
-        public Task<Usuario> AddAsync(Usuario usuario)
+        private readonly ApplicationDbContext _context;
+        public UsuarioRepository(ApplicationDbContext context)
         {
-            throw new NotImplementedException();
+            _context = context;
+        }
+        public async Task<Usuario> AddAsync(Usuario usuario)
+        {
+            _context.Usuario.Add(usuario);
+            await _context.SaveChangesAsync();
+            return usuario;
         }
 
-        public Task<Usuario> DeleteAsync(int id)
+        public async Task<Usuario> DeleteAsync(int id)
         {
-            throw new NotImplementedException();
+            var usuario = await _context.Usuario.FindAsync(id);
+            if (usuario == null)
+            {
+                return null;
+            }
+
+            _context.Usuario.Remove(usuario);
+            await _context.SaveChangesAsync();
+            return usuario;
         }
 
-        public Task<List<Usuario>> GetAllAsync()
+        public async Task<List<Usuario>> GetAllAsync()
         {
-            throw new NotImplementedException();
+            return await _context.Usuario.ToListAsync();
         }
 
-        public Task<Usuario> GetByIdAsync(int id)
+        public async Task<Usuario> GetByIdAsync(int id)
         {
-            throw new NotImplementedException();
+            return await _context.Usuario.FindAsync(id);
         }
 
-        public Task<Usuario> UpdateAsync(Usuario usuario)
+        public async Task<Usuario> UpdateAsync(Usuario usuario)
         {
-            throw new NotImplementedException();
+            _context.Usuario.Update(usuario);
+            await _context.SaveChangesAsync();
+            return usuario;
         }
     }
 }

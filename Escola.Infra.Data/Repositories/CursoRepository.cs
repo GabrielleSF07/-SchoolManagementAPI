@@ -1,33 +1,53 @@
 using Escola.Domain.Entities;
 using Escola.Domain.Interfaces;
+using Escola.Infra.Data.Context;
+using Microsoft.EntityFrameworkCore;
 
-namespace Escola.Infra.Ioc.Repositories
+namespace Escola.Infra.Data.Repositories
 {
     public class CursoRepository : ICursoRepository
     {
-        public Task<Curso> AddAsync(Curso curso)
+        private readonly ApplicationDbContext _context;
+        public CursoRepository(ApplicationDbContext context)
         {
-            throw new NotImplementedException();
+            _context = context;
+        }
+        public async Task<Curso> AddAsync(Curso curso)
+        {
+            _context.Curso.Add(curso);
+            await _context.SaveChangesAsync();
+            return curso;
         }
 
-        public Task<Curso> DeleteAsync(int id)
+        public async Task<Curso> DeleteAsync(int id)
         {
-            throw new NotImplementedException();
+            var curso = await _context.Curso.FindAsync(id);
+            if (curso == null)
+            {
+                return null;
+            }
+
+            curso.Excluido = true;
+            _context.Curso.Update(curso);
+            await _context.SaveChangesAsync();
+            return curso;
         }
 
-        public Task<List<Curso>> GetAllAsync()
+        public async Task<List<Curso>> GetAllAsync()
         {
-            throw new NotImplementedException();
+            return await _context.Curso.ToListAsync();
         }
 
-        public Task<Curso> GetByIdAsync(int id)
+        public async Task<Curso> GetByIdAsync(int id)
         {
-            throw new NotImplementedException();
+            return await _context.Curso.FindAsync(id);
         }
 
-        public Task<Curso> UpdateAsync(Curso curso)
+        public async Task<Curso> UpdateAsync(Curso curso)
         {
-            throw new NotImplementedException();
+            _context.Curso.Update(curso);
+            await _context.SaveChangesAsync();
+            return curso;
         }
     }
 }

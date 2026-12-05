@@ -1,33 +1,52 @@
 using Escola.Domain.Entities;
 using Escola.Domain.Interfaces;
+using Escola.Infra.Data.Context;
+using Microsoft.EntityFrameworkCore;
 
-namespace Escola.Infra.Ioc.Repositories
+namespace Escola.Infra.Data.Repositories
 {
     public class NotaRepository : INotaRepository
     {
-        public Task<Nota> AddAsync(Nota nota)
+        private readonly ApplicationDbContext _context;
+        public NotaRepository(ApplicationDbContext context)
         {
-            throw new NotImplementedException();
+            _context = context;
+        }
+        public async Task<Nota> AddAsync(Nota nota)
+        {
+            _context.Nota.Add(nota);
+            await _context.SaveChangesAsync();
+            return nota;
         }
 
-        public Task<Nota> DeleteAsync(int id)
+        public async Task<Nota> DeleteAsync(int id)
         {
-            throw new NotImplementedException();
+            var nota = await _context.Nota.FindAsync(id);
+            if (nota == null)
+            {
+                return null;
+            }
+
+            _context.Nota.Remove(nota);
+            await _context.SaveChangesAsync();
+            return nota;
         }
 
-        public Task<List<Nota>> GetAllAsync()
+        public async Task<List<Nota>> GetAllAsync()
         {
-            throw new NotImplementedException();
+            return await _context.Nota.ToListAsync();
         }
 
-        public Task<Nota> GetByIdAsync(int id)
+        public async Task<Nota> GetByIdAsync(int id)
         {
-            throw new NotImplementedException();
+            return await _context.Nota.FindAsync(id);
         }
 
-        public Task<Nota> UpdateAsync(Nota nota)
+        public async Task<Nota> UpdateAsync(Nota nota)
         {
-            throw new NotImplementedException();
+            _context.Nota.Update(nota);
+            await _context.SaveChangesAsync();
+            return nota;
         }
     }
 }
