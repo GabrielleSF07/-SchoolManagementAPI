@@ -27,7 +27,8 @@ namespace Escola.Infra.Data.Repositories
                 return null;
             }
 
-            _context.Usuario.Remove(usuario);
+            usuario.Excluido = true;
+            _context.Usuario.Update(usuario);
             await _context.SaveChangesAsync();
             return usuario;
         }

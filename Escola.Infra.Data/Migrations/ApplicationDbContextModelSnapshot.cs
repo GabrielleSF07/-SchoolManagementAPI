@@ -65,6 +65,9 @@ namespace Escola.Infra.Data.Migrations
                     b.Property<DateTime>("DataMatricula")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<bool>("Excluido")
+                        .HasColumnType("boolean");
+
                     b.Property<int>("TurmaId")
                         .HasColumnType("integer");
 
@@ -89,6 +92,9 @@ namespace Escola.Infra.Data.Migrations
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<bool>("Aprovado")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("Excluido")
                         .HasColumnType("boolean");
 
                     b.Property<int>("MatriculaId")
@@ -120,6 +126,9 @@ namespace Escola.Infra.Data.Migrations
                         .HasMaxLength(150)
                         .HasColumnType("character varying(150)");
 
+                    b.Property<bool>("Excluido")
+                        .HasColumnType("boolean");
+
                     b.Property<string>("Nome")
                         .IsRequired()
                         .HasMaxLength(50)
@@ -144,6 +153,9 @@ namespace Escola.Infra.Data.Migrations
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
+
+                    b.Property<bool>("Excluido")
+                        .HasColumnType("boolean");
 
                     b.Property<string>("Nome")
                         .IsRequired()

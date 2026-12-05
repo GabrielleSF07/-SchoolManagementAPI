@@ -27,7 +27,8 @@ namespace Escola.Infra.Data.Repositories
                 return null;
             }
 
-            _context.Turma.Remove(turma);
+            turma.Excluido = true;
+            _context.Turma.Update(turma);
             await _context.SaveChangesAsync();
             return turma;
         }

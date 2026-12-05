@@ -27,7 +27,8 @@ namespace Escola.Infra.Data.Repositories
                 return null;
             }
 
-            _context.Nota.Remove(nota);
+            nota.Excluido = true;
+            _context.Nota.Update(nota);
             await _context.SaveChangesAsync();
             return nota;
         }

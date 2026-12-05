@@ -27,7 +27,8 @@ namespace Escola.Infra.Data.Repositories
                 return null;
             }
 
-            _context.Matricula.Remove(matricula);
+            matricula.Excluido = true;
+            _context.Matricula.Update(matricula);
             await _context.SaveChangesAsync();
             return matricula;
         }
