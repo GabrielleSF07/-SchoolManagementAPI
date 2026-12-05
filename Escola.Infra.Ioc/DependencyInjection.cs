@@ -1,3 +1,5 @@
+using Escola.Aplicattion.Interfaces;
+using Escola.Aplicattion.Services;
 using Escola.Infra.Data.Context;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -22,6 +24,12 @@ namespace Escola.Infra.Ioc
             services.AddScoped<IMatriculaRepository, MatriculaRepository>();
             services.AddScoped<ITurmaRepository, TurmaRepository>();
             services.AddScoped<INotaRepository, NotaRepository>();
+
+            services.AddScoped<ICursoService, CursoService>();
+            services.AddScoped<IUsuarioService, UsuarioService>();
+            services.AddScoped<IMatriculaService, MatriculaService>();
+            services.AddScoped<ITurmaService, TurmaService>();
+            services.AddScoped<INotaService, NotaService>();
 
             return services;
         }
